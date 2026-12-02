@@ -3,6 +3,8 @@ import type { Dict } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n/config";
 import { Logo } from "@/components/ui";
 import { siteConfig, whatsappLink } from "@/lib/config";
+import { CookieSettingsButton } from "@/components/site/AnalyticsConsent";
+import { consentCopy } from "@/lib/analytics/consent";
 
 export function SiteFooter({ locale, dict }: { locale: Locale; dict: Dict }) {
   const wa = whatsappLink();
@@ -32,6 +34,7 @@ export function SiteFooter({ locale, dict }: { locale: Locale; dict: Dict }) {
             <li><Link href={`/${locale}/privacy`} className="hover:text-gold-300">{dict.legal.privacyLabel}</Link></li>
             <li><Link href={`/${locale}/terms`} className="hover:text-gold-300">{dict.legal.termsLabel}</Link></li>
             <li><Link href={`/${locale}/cookies`} className="hover:text-gold-300">{dict.legal.cookiesLabel}</Link></li>
+            {siteConfig.gaMeasurementId && <li><CookieSettingsButton label={consentCopy[locale].settings} /></li>}
           </ul>
         </div>
       </div>

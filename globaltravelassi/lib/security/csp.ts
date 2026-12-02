@@ -31,17 +31,21 @@ export function supabaseOrigins(projectUrl: string): { http: string; ws: string 
   }
 }
 
-export function buildCsp(nonce: string, options: { projectUrl: string; development: boolean }): string {
+/** Google Analytics 4 endpoints. Added only when Analytics is configured. gtag.js itself loads via 'strict-dynamic'. */
+export const ANALYTICS_ORIGINS = ["https://*.google-analytics.com", "https://*.analytics.google.com", "https://*.googletagmanager.com"];
+
+export function buildCsp(nonce: string, options: { projectUrl: string; development: boolean; analytics?: boolean }): string {
   const supabase = supabaseOrigins(options.projectUrl);
+  const ga = options.analytics ? ` ${ANALYTICS_ORIGINS.join(" ")}` : "";
   const scriptSrc = [`'self'`, `'nonce-${nonce}'`, `'strict-dynamic'`];
   if (options.development) scriptSrc.push(`'unsafe-eval'`);
   return [
     "default-src 'self'",
     `script-src ${scriptSrc.join(" ")}`,
     "style-src 'self' 'unsafe-inline'",
-    `img-src 'self' data: blob: ${supabase.http}`,
+    `img-src 'self' data: blob: ${supabase.http}${ga}`,
     "font-src 'self' data:",
-    `connect-src 'self' ${supabase.http} ${supabase.ws}`,
+    `connect-src 'self' ${supabase.http} ${supabase.ws}${ga}`,
     "media-src 'self' blob:",
     "object-src 'none'",
     "frame-src 'none'",

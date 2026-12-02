@@ -1,3 +1,5 @@
+import { validMeasurementId } from "@/lib/analytics/consent";
+
 // Only PUBLIC values are read here. Never add a secret (service-role key, database password)
 // to this project: anything prefixed NEXT_PUBLIC_ is shipped to every visitor's browser.
 export const siteConfig = {
@@ -8,6 +10,8 @@ export const siteConfig = {
   whatsappNumber: (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(/\D/g, ""),
   /** Public business email shown on the legal pages. Not a secret; set per environment. */
   contactEmail: (process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "").trim(),
+  /** Google Analytics 4 measurement ID (G-…). Empty means Analytics and its consent banner are off. */
+  gaMeasurementId: validMeasurementId(process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID),
   siteUrl: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
   documentBucket: "customer-documents",
   maxUploadBytes: 10 * 1024 * 1024,

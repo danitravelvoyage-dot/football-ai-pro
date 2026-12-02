@@ -20,6 +20,7 @@ export async function middleware(request: NextRequest) {
   const csp = buildCsp(generateNonce(), {
     projectUrl: siteConfig.supabaseUrl,
     development: process.env.NODE_ENV !== "production",
+    analytics: Boolean(siteConfig.gaMeasurementId),
   });
   const response = await handleRequest(request, csp);
   response.headers.set(CSP_REPORT_ONLY_HEADER, csp);

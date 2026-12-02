@@ -22,7 +22,10 @@ This file is for the team. The public text is in `lib/legal/content.ts` (privacy
 | `gta_lead_source` | records the channel of the first visit (`tiktok`, `instagram`, `facebook`, `google`, `whatsapp`, `direct`, `other`) and a campaign tag if one was given | 30 days, httpOnly, SameSite=Lax | no |
 | `gta_admin_theme` | remembers an administrator's light or dark choice in the admin dashboard; set only when a team member uses the theme switch, never for visitors | 1 year, SameSite=Lax | no |
 
-No advertising cookie, no third-party analytics and no tracking pixel is used.
+| `gta_analytics_consent` | the visitor's Google Analytics choice (`granted` or `denied`); set only when `NEXT_PUBLIC_GA_MEASUREMENT_ID` is configured | 180 days, SameSite=Lax | no |
+| `_ga`, `_ga_*` (Google) | Google Analytics 4 audience measurement; set **only after the visitor clicks Accept**, and never on account, request, sign-in or admin pages | up to 2 years | no, consent required |
+
+Google Analytics is off unless `NEXT_PUBLIC_GA_MEASUREMENT_ID` is set. When it is set, a consent banner appears on public pages, nothing is sent to Google before "Accept", and the footer has a "Cookie settings" link to change the choice. No advertising cookie and no tracking pixel is used.
 
 ## Lead source rules (implemented in `lib/attribution/lead-source.ts`)
 

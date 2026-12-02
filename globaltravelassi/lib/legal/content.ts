@@ -17,7 +17,7 @@ export interface LegalPage {
   sections: LegalSection[];
 }
 
-export const LEGAL_UPDATED = "2026-11-22";
+export const LEGAL_UPDATED = "2026-12-02";
 
 type Pages = Record<"privacy" | "terms" | "cookies", LegalPage>;
 
@@ -46,6 +46,7 @@ const ar: Pages = {
         paragraphs: [
           "يطّلع عليها الفريق المخوّل فقط. نستخدم مزودي خدمات لتشغيل الموقع وقاعدة البيانات والتخزين وإرسال البريد، ويقتصر دورهم على تقديم هذه الخدمات.",
           "لا نبيع معلوماتك ولا نشاركها مع معلنين. لا يستخدم الموقع أدوات تتبع إعلانية.",
+          "إذا وافقت على ملفات القياس، نستخدم Google Analytics لمعرفة عدد الزوار والصفحات الأكثر زيارة في الصفحات العامة فقط. لا نرسل إليه اسمك أو بريدك أو رقمك أو محتوى طلبك. إن لم توافق، لا يُحمَّل إطلاقًا.",
         ],
       },
       {
@@ -127,8 +128,15 @@ const ar: Pages = {
         paragraphs: ["عندما يختار أحد أعضاء الفريق المظهر الفاتح أو الداكن في لوحة الإدارة، نحفظ ملفًا باسم gta_admin_theme يتذكر هذا الاختيار. لا يُستعمل إلا في لوحة الإدارة، ومدته سنة واحدة، ولا يحمل معلومات شخصية. لا يُنشأ هذا الملف لزوار الموقع."],
       },
       {
+        heading: "قياس عدد الزوار (Google Analytics)",
+        paragraphs: [
+          "لا تُستخدم إلا إذا ضغطت «قبول» في الشريط أسفل الصفحة. عندها تضع Google ملفات باسم _ga و_ga_* لمدة تصل إلى سنتين، لتعدّ الزيارات وتعرف الصفحات الأكثر زيارة والبلد التقريبي ونوع الجهاز. لا تُستخدم في صفحات حسابك أو الطلبات أو الإدارة.",
+          "نحفظ اختيارك (قبول أو رفض) في ملف باسم gta_analytics_consent لمدة 180 يومًا. يمكنك تغيير رأيك في أي وقت من رابط «إعدادات ملفات الارتباط» أسفل كل صفحة.",
+        ],
+      },
+      {
         heading: "ما لا نستخدمه",
-        paragraphs: ["لا نستخدم ملفات إعلانية ولا أدوات تحليل لطرف ثالث تتبع تصفحك عبر المواقع."],
+        paragraphs: ["لا نستخدم ملفات إعلانية ولا بكسلات تتبع، ولا نستخدم Google Analytics لأغراض إعلانية."],
       },
     ],
   },
@@ -159,6 +167,7 @@ const fr: Pages = {
         paragraphs: [
           "Seul le personnel autorisé. Nous faisons appel à des prestataires pour l’hébergement, la base de données, le stockage et l’envoi d’e-mails ; leur rôle se limite à fournir ces services.",
           "Nous ne vendons pas vos informations et ne les partageons pas avec des annonceurs. Le site n’utilise aucun outil de suivi publicitaire.",
+          "Si vous acceptez les cookies de mesure d’audience, nous utilisons Google Analytics pour compter les visites et voir les pages les plus consultées, sur les pages publiques uniquement. Nous ne lui transmettons ni votre nom, ni votre e-mail, ni votre numéro, ni le contenu de votre demande. Sans votre accord, il n’est pas chargé.",
         ],
       },
       { heading: "Documents", paragraphs: ["Vos documents sont conservés dans un espace privé. Seuls votre compte et le personnel autorisé peuvent y accéder, au moyen de liens valables pendant une durée limitée."] },
@@ -191,7 +200,14 @@ const fr: Pages = {
       { heading: "Cookies nécessaires à la connexion", paragraphs: ["Les cookies de session Supabase conservent votre état de connexion. Ils sont supprimés à la déconnexion ou à l’expiration. Sans eux, la connexion ne fonctionne pas."] },
       { heading: "Cookie de source de la demande", paragraphs: ["Lors de votre première visite, nous enregistrons un cookie nommé gta_lead_source qui indique le canal d’arrivée (TikTok, Instagram, Facebook, Google, WhatsApp, accès direct ou autre) et la valeur d’une balise de campagne le cas échéant. Il dure 30 jours et ne contient aucune information personnelle. Il nous aide à savoir quels canaux apportent de vraies demandes. Si vous le refusez ou le bloquez, la source de votre demande est enregistrée comme « autre », sans effet sur l’usage du site."] },
       { heading: "Préférence d’affichage de l’espace d’administration", paragraphs: ["Lorsqu’un membre de l’équipe choisit le thème clair ou sombre dans l’espace d’administration, nous enregistrons un cookie nommé gta_admin_theme qui retient ce choix. Il ne sert que dans l’espace d’administration, dure un an et ne contient aucune information personnelle. Il n’est jamais créé pour les visiteurs du site."] },
-      { heading: "Ce que nous n’utilisons pas", paragraphs: ["Aucun cookie publicitaire ni outil d’analyse tiers suivant votre navigation d’un site à l’autre."] },
+      {
+        heading: "Mesure d’audience (Google Analytics)",
+        paragraphs: [
+          "Uniquement si vous cliquez sur « Accepter » dans le bandeau en bas de page. Google dépose alors des cookies nommés _ga et _ga_*, pour une durée maximale de deux ans, afin de compter les visites et de connaître les pages consultées, le pays approximatif et le type d’appareil. Ils ne sont jamais utilisés dans votre espace client, les demandes ou l’administration.",
+          "Votre choix (accepter ou refuser) est conservé 180 jours dans un cookie nommé gta_analytics_consent. Vous pouvez le modifier à tout moment avec le lien « Paramètres des cookies » en bas de chaque page.",
+        ],
+      },
+      { heading: "Ce que nous n’utilisons pas", paragraphs: ["Aucun cookie publicitaire ni pixel de suivi. Google Analytics n’est pas utilisé à des fins publicitaires."] },
     ],
   },
 };
@@ -221,6 +237,7 @@ const en: Pages = {
         paragraphs: [
           "Only authorised staff. We use service providers for hosting, the database, storage and sending email; their role is limited to providing those services.",
           "We do not sell your information or share it with advertisers. The site uses no advertising tracking tools.",
+          "If you accept audience measurement cookies, we use Google Analytics to count visits and see which pages are popular, on public pages only. We never send it your name, email, phone number or the content of your request. Without your consent it is not loaded at all.",
         ],
       },
       { heading: "Documents", paragraphs: ["Your documents are kept in a private space. Only your account and authorised staff can reach them, through links that expire after a short time."] },
@@ -253,7 +270,14 @@ const en: Pages = {
       { heading: "Cookies needed to sign in", paragraphs: ["Supabase session cookies keep you signed in. They are removed when you sign out or when they expire. Without them, sign-in does not work."] },
       { heading: "Request source cookie", paragraphs: ["On your first visit we store a cookie named gta_lead_source that records the channel you arrived from (TikTok, Instagram, Facebook, Google, WhatsApp, direct visit or other) and the value of a campaign tag, if there was one. It lasts 30 days and holds no personal information. It helps us see which channels bring real requests. If you decline or block it, the source of your request is recorded as “other”, and the rest of the site works as normal."] },
       { heading: "Admin dashboard display preference", paragraphs: ["When a team member chooses the light or dark theme in the admin dashboard, we store a cookie named gta_admin_theme that remembers the choice. It is used only in the admin dashboard, lasts one year and holds no personal information. It is never set for visitors to the site."] },
-      { heading: "What we do not use", paragraphs: ["No advertising cookies and no third-party analytics that follow your browsing across sites."] },
+      {
+        heading: "Audience measurement (Google Analytics)",
+        paragraphs: [
+          "Only if you click “Accept” in the banner at the bottom of the page. Google then sets cookies named _ga and _ga_*, for up to two years, to count visits and see which pages are viewed, the approximate country and the type of device. They are never used in your account, on request pages or in the admin area.",
+          "Your choice (accept or decline) is kept for 180 days in a cookie named gta_analytics_consent. You can change it at any time with the “Cookie settings” link at the bottom of every page.",
+        ],
+      },
+      { heading: "What we do not use", paragraphs: ["No advertising cookies and no tracking pixels. Google Analytics is not used for advertising."] },
     ],
   },
 };

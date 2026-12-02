@@ -7,6 +7,7 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { WhatsAppFloat } from "@/components/site/WhatsAppFloat";
 import { siteConfig } from "@/lib/config";
+import { AnalyticsConsent } from "@/components/site/AnalyticsConsent";
 
 // Rendered per request so prices, services and sign-in state are always current.
 export const dynamic = "force-dynamic";
@@ -41,6 +42,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
       <main id="main" className="min-h-[70svh]">{children}</main>
       <SiteFooter locale={locale} dict={dict} />
       <WhatsAppFloat locale={locale} />
+      <AnalyticsConsent locale={locale} measurementId={siteConfig.gaMeasurementId} />
     </>
   );
 }

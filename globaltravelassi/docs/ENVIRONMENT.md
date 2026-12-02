@@ -10,6 +10,7 @@ Set these in the hosting provider, or in a local `.env.local` that is never comm
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | yes | the project's anon public key | Public by design. Row Level Security protects the data. |
 | `NEXT_PUBLIC_SITE_URL` | yes | `https://globaltravelassi.online` | No trailing slash. Used in links, the sitemap and emails. |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | yes | the official business address | Shown on the legal pages and in the footer. |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | no | `G-XXXXXXXXXX` | Google Analytics 4 measurement ID. Empty: no Analytics and no consent banner. Set: banner on public pages; Analytics loads only after consent. |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | yes | `8485462510` (see note) | Digits only, with the country code. Used for all WhatsApp links. |
 
 Note on the WhatsApp number: the owner gave `+8485462510`. The country code `84` is Vietnam's. Confirm the number and its country code before launch. A wrong code sends customers to the wrong person.
