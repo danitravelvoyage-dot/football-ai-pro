@@ -5,6 +5,7 @@ import { getDictionary, isLocale, type Locale } from "@/lib/i18n";
 import { getActiveServices } from "@/lib/queries";
 import { applyHref } from "@/lib/catalog";
 import { whatsappLink, siteConfig } from "@/lib/config";
+import { getCurrentUser } from "@/lib/auth";
 import { Container, Section, SectionHeading, ButtonLink } from "@/components/ui";
 import { CinematicBackdrop } from "@/components/site/CinematicBackdrop";
 import { ServiceCard } from "@/components/site/ServiceCard";
@@ -33,7 +34,8 @@ export default async function HomePage({
   const { utm_source: source } = await searchParams;
   const dict = getDictionary(locale);
   const services = await getActiveServices();
-  const wa = whatsappLink(dict.home.whatsappCta);
+  // WhatsApp is offered only to signed-in visitors.
+  const wa = (await getCurrentUser()) ? whatsappLink(dict.home.whatsappCta) : null;
   const start = applyHref(locale, { source });
 
   const jsonLd = {

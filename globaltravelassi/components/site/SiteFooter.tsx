@@ -6,8 +6,9 @@ import { siteConfig, whatsappLink } from "@/lib/config";
 import { CookieSettingsButton } from "@/components/site/AnalyticsConsent";
 import { consentCopy } from "@/lib/analytics/consent";
 
-export function SiteFooter({ locale, dict }: { locale: Locale; dict: Dict }) {
-  const wa = whatsappLink();
+export function SiteFooter({ locale, dict, signedIn = false }: { locale: Locale; dict: Dict; signedIn?: boolean }) {
+  // WhatsApp is offered only to signed-in visitors.
+  const wa = signedIn ? whatsappLink() : null;
   return (
     <footer className="border-t border-navy-100 bg-navy-950 text-navy-200">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-3 lg:px-8">

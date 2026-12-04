@@ -277,6 +277,17 @@ async function main() {
       const overflow = await phone.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       check("home page has no horizontal scroll at 375px", overflow <= 1, `overflow ${overflow}px`);
       await phone.close();
+
+      // WhatsApp is offered only after sign-up: a signed-out visitor sees no wa.me link anywhere on the public pages.
+      const waLinks = [];
+      for (const path of ["/ar", "/fr/services", "/en/services/e-visa"]) {
+        const p = await browser.newPage();
+        await p.goto(`${base}${path}`, { waitUntil: "domcontentloaded" });
+        const n = await p.locator('a[href*="wa.me"], .whatsapp-float').count();
+        if (n > 0) waLinks.push(`${path}: ${n}`);
+        await p.close();
+      }
+      check("signed-out visitors see no WhatsApp link (home, services, service page)", waLinks.length === 0, waLinks.join(" | ") || "none");
     } finally {
       await browser.close();
     }

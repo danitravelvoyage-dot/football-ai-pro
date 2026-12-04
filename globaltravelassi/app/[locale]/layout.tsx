@@ -40,8 +40,9 @@ export default async function LocaleLayout({ children, params }: { children: Rea
       </a>
       <SiteHeader locale={locale} dict={dict} signedIn={Boolean(user)} />
       <main id="main" className="min-h-[70svh]">{children}</main>
-      <SiteFooter locale={locale} dict={dict} />
-      <WhatsAppFloat locale={locale} />
+      <SiteFooter locale={locale} dict={dict} signedIn={Boolean(user)} />
+      {/* WhatsApp contact is offered only after sign-up, so requests come through the site first. */}
+      {user && <WhatsAppFloat locale={locale} />}
       <AnalyticsConsent locale={locale} measurementId={siteConfig.gaMeasurementId} />
     </>
   );

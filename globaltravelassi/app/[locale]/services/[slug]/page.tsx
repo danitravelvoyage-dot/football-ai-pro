@@ -5,6 +5,7 @@ import { getDictionary, isLocale, type Locale } from "@/lib/i18n";
 import { findServiceBySlug } from "@/lib/queries";
 import { applyHref, serviceDescription, servicePrice, serviceTitle } from "@/lib/catalog";
 import { siteConfig, whatsappLink } from "@/lib/config";
+import { getCurrentUser } from "@/lib/auth";
 import { contentFor, businessServiceSlugs, serviceFallback } from "@/lib/services-content";
 import type { ServiceRow } from "@/lib/domain";
 import { Badge, ButtonLink, Card, Container, Section } from "@/components/ui";
@@ -86,7 +87,8 @@ export default async function ServiceDetailPage({ params, searchParams }: {
   if (!copy) notFound();
   const { utm_source: source } = await searchParams;
   const title = serviceTitle(service, locale);
-  const wa = whatsappLink(`${dict.services.waPrefix} ${title}`);
+  // WhatsApp is offered only to signed-in visitors.
+  const wa = (await getCurrentUser()) ? whatsappLink(`${dict.services.waPrefix} ${title}`) : null;
   const price = servicePrice(service, dict, locale);
   const hasPrice = service.price !== null && service.price !== "";
 

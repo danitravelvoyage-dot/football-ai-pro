@@ -4,6 +4,7 @@ import { getActiveServices } from "@/lib/queries";
 import { Container, Section, SectionHeading, ButtonLink, EmptyState } from "@/components/ui";
 import { ServiceCard } from "@/components/site/ServiceCard";
 import { whatsappLink } from "@/lib/config";
+import { getCurrentUser } from "@/lib/auth";
 import { applyHref } from "@/lib/catalog";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
@@ -23,7 +24,8 @@ export default async function ServicesPage({
   const { utm_source: source } = await searchParams;
   const dict = getDictionary(locale);
   const services = await getActiveServices();
-  const wa = whatsappLink(dict.services.contactForPrice);
+  // WhatsApp is offered only to signed-in visitors.
+  const wa = (await getCurrentUser()) ? whatsappLink(dict.services.contactForPrice) : null;
 
   return (
     <Section className="pt-14 sm:pt-20">
