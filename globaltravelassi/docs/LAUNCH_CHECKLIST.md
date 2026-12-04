@@ -7,7 +7,7 @@ Production comes after staging has passed (`docs/staging/STAGING_RUNBOOK.md`, se
 - [ ] Launch scope: customer website, customer area and admin dashboard. The AI back office stays off (migrations 0002–0018 are not applied).
 - [ ] Approve applying 0019–0023 and `seed_catalog.sql` to production, after a backup, and after the live project's current state has been checked read-only.
 - [ ] Set the real price, or leave "price on request", for each service.
-- [ ] Confirm the WhatsApp number and its country code (`8485462510`; the `+84` code is Vietnam's).
+- [x] Confirm the WhatsApp number and its country code: `+31 97010282869`, confirmed by the owner on 2026-12-04.
 - [ ] Choose the SMTP provider and the sending address. Configure SPF, DKIM and DMARC for the domain.
 - [ ] Review the legal texts (`lib/legal/content.ts`) and, if needed, get legal advice. Decide the retention periods (`docs/PRIVACY_AND_COOKIES.md`).
 - [ ] Decide on Content Security Policy enforcement after staging shows no violations.
