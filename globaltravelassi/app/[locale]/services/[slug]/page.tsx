@@ -6,6 +6,7 @@ import { findServiceBySlug } from "@/lib/queries";
 import { applyHref, serviceDescription, servicePrice, serviceTitle } from "@/lib/catalog";
 import { siteConfig, whatsappLink } from "@/lib/config";
 import { getCurrentUser } from "@/lib/auth";
+import { ogLocale, seoAlternates, seoCopy } from "@/lib/seo";
 import { contentFor, businessServiceSlugs, serviceFallback } from "@/lib/services-content";
 import type { ServiceRow } from "@/lib/domain";
 import { Badge, ButtonLink, Card, Container, Section } from "@/components/ui";
@@ -56,17 +57,17 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const title = serviceTitle(service, locale);
   const description = clip(serviceDescription(service, locale), 155);
   const path = `/${locale}/services/${slug}`;
-  const languages = Object.fromEntries(["ar", "fr", "en"].map((l) => [l, `${siteConfig.siteUrl}/${l}/services/${slug}`]));
+  const searchTitle = `${title} · ${seoCopy[locale].serviceSuffix}`;
   return {
-    title,
+    title: searchTitle,
     description,
-    alternates: { canonical: `${siteConfig.siteUrl}${path}`, languages },
+    alternates: seoAlternates(locale, `/services/${slug}`),
     openGraph: {
-      title: `${title} · ${dict.brand.name}`,
+      title: `${searchTitle} · ${dict.brand.name}`,
       description,
       url: `${siteConfig.siteUrl}${path}`,
       siteName: dict.brand.name,
-      locale: locale === "ar" ? "ar_DZ" : locale === "fr" ? "fr_FR" : "en_GB",
+      locale: ogLocale(locale),
       type: "website",
     },
   };

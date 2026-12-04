@@ -3,14 +3,20 @@ import { getDictionary, type Locale } from "@/lib/i18n";
 import { getActiveServices } from "@/lib/queries";
 import { Container, Section, SectionHeading, ButtonLink, EmptyState } from "@/components/ui";
 import { ServiceCard } from "@/components/site/ServiceCard";
-import { whatsappLink } from "@/lib/config";
+import { siteConfig, whatsappLink } from "@/lib/config";
 import { getCurrentUser } from "@/lib/auth";
+import { seoAlternates, seoCopy, ogLocale } from "@/lib/seo";
 import { applyHref } from "@/lib/catalog";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params;
-  const dict = getDictionary(locale);
-  return { title: dict.services.title, description: dict.services.subtitle };
+  const seo = seoCopy[locale];
+  return {
+    title: { absolute: seo.servicesTitle },
+    description: seo.servicesDescription,
+    alternates: seoAlternates(locale, "/services"),
+    openGraph: { title: seo.servicesTitle, description: seo.servicesDescription, url: `${siteConfig.siteUrl}/${locale}/services`, siteName: "GLOBALTRAVELASSI", locale: ogLocale(locale), type: "website" },
+  };
 }
 
 export default async function ServicesPage({

@@ -6,6 +6,7 @@ import { getActiveServices } from "@/lib/queries";
 import { applyHref } from "@/lib/catalog";
 import { whatsappLink, siteConfig } from "@/lib/config";
 import { getCurrentUser } from "@/lib/auth";
+import { ogLocale, seoAlternates, seoCopy } from "@/lib/seo";
 import { Container, Section, SectionHeading, ButtonLink } from "@/components/ui";
 import { CinematicBackdrop } from "@/components/site/CinematicBackdrop";
 import { ServiceCard } from "@/components/site/ServiceCard";
@@ -16,8 +17,13 @@ import { countryName } from "@/lib/i18n";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale: raw } = await params;
   const locale = isLocale(raw) ? raw : "ar";
-  const dict = getDictionary(locale);
-  return { title: { absolute: "GLOBALTRAVELASSI" }, description: dict.brand.tagline };
+  const seo = seoCopy[locale];
+  return {
+    title: { absolute: seo.homeTitle },
+    description: seo.homeDescription,
+    alternates: seoAlternates(locale, ""),
+    openGraph: { title: seo.homeTitle, description: seo.homeDescription, url: `${siteConfig.siteUrl}/${locale}`, siteName: "GLOBALTRAVELASSI", locale: ogLocale(locale), type: "website" },
+  };
 }
 
 const trustIcons = [FileCheck2, MessageCircle, ShieldCheck];
@@ -43,8 +49,11 @@ export default async function HomePage({
     "@type": "TravelAgency",
     name: siteConfig.name,
     url: `${siteConfig.siteUrl}/${locale}`,
-    description: dict.brand.tagline,
-    areaServed: ["DZ", "MA", "TN", "FR", "ES", "IT"],
+    description: seoCopy[locale].homeDescription,
+    areaServed: [{ "@type": "Country", name: "Algeria" }, { "@type": "Country", name: "Morocco" }, { "@type": "Country", name: "Tunisia" }],
+    address: { "@type": "PostalAddress", addressCountry: "DZ" },
+    knowsAbout: ["France visa appointment", "Schengen visa", "Visa application file", "E-visa", "Hotel booking for visa", "Flight booking"],
+    ...(siteConfig.telegramUrl ? { sameAs: [siteConfig.telegramUrl] } : {}),
     inLanguage: locale,
   };
 
