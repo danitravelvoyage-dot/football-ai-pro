@@ -7,6 +7,11 @@ import { applyHref } from "@/lib/catalog";
 import { whatsappLink, siteConfig } from "@/lib/config";
 import { getCurrentUser } from "@/lib/auth";
 import { ogLocale, seoAlternates, seoCopy } from "@/lib/seo";
+import { sharedCopy } from "@/lib/schengen/copy";
+import { schengenCountries } from "@/lib/schengen/countries";
+import { SchengenGrid } from "@/components/site/Schengen";
+
+const schengenSlugByIso: Record<string, string> = Object.fromEntries(schengenCountries.map((c) => [c.iso2, c.slug]));
 import { Container, Section, SectionHeading, ButtonLink } from "@/components/ui";
 import { CinematicBackdrop } from "@/components/site/CinematicBackdrop";
 import { ServiceCard } from "@/components/site/ServiceCard";
@@ -43,6 +48,7 @@ export default async function HomePage({
   // WhatsApp is offered only to signed-in visitors.
   const wa = (await getCurrentUser()) ? whatsappLink(dict.home.whatsappCta) : null;
   const start = applyHref(locale, { source });
+  const schengen = sharedCopy[locale];
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -151,6 +157,19 @@ export default async function HomePage({
         </Container>
       </Section>
 
+      {/* Schengen visa appointments: one page per country */}
+      <Section className="bg-mist-50" id="schengen">
+        <Container>
+          <Reveal>
+            <SectionHeading eyebrow={schengen.homeEyebrow} title={schengen.homeTitle} subtitle={schengen.homeText} />
+          </Reveal>
+          <div className="mt-10"><SchengenGrid locale={locale} /></div>
+          <div className="mt-8">
+            <ButtonLink href={`/${locale}/schengen-visa`} variant="navy">{schengen.homeAll} →</ButtonLink>
+          </div>
+        </Container>
+      </Section>
+
       {/* How it works */}
       <Section dark className="overflow-hidden">
         <Container>
@@ -202,7 +221,7 @@ export default async function HomePage({
               <Reveal key={code} delay={i * 60}>
                 <li>
                   <Link
-                    href={applyHref(locale, { source, service: undefined })}
+                    href={schengenSlugByIso[code] ? `/${locale}/schengen-visa/${schengenSlugByIso[code]}` : applyHref(locale, { source, service: undefined })}
                     className="group flex items-center gap-4 rounded-2xl border border-mist-200 bg-white p-5 transition duration-300 hover:-translate-y-0.5 hover:border-champagne-400 hover:shadow-lg hover:shadow-navy-900/5"
                   >
                     <span className="text-3xl" aria-hidden>{flagEmoji(code)}</span>

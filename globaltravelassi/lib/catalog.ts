@@ -16,9 +16,10 @@ export function servicePrice(s: Pick<ServiceRow, "price" | "currency">, dict: Di
 }
 
 /** Link to the request form, carrying the chosen service and the marketing source (utm_source). */
-export function applyHref(locale: Locale, options: { service?: string; source?: string | null } = {}): string {
+export function applyHref(locale: Locale, options: { service?: string; source?: string | null; destination?: string } = {}): string {
   const params = new URLSearchParams();
   if (options.service) params.set("service", options.service);
+  if (options.destination) params.set("destination", options.destination);
   if (options.source) params.set("utm_source", options.source.slice(0, 100));
   const query = params.toString();
   return `/${locale}/apply${query ? `?${query}` : ""}`;

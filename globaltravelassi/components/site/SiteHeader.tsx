@@ -4,11 +4,13 @@ import type { Locale } from "@/lib/i18n/config";
 import { Logo } from "@/components/ui";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { signOutAction } from "@/lib/actions/auth";
+import { sharedCopy } from "@/lib/schengen/copy";
 
 export function SiteHeader({ locale, dict, signedIn }: { locale: Locale; dict: Dict; signedIn: boolean }) {
   const links = [
     { href: `/${locale}`, label: dict.nav.home },
     { href: `/${locale}/services`, label: dict.nav.services },
+    { href: `/${locale}/schengen-visa`, label: sharedCopy[locale].nav },
   ];
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-navy-950/85 text-white backdrop-blur-md">

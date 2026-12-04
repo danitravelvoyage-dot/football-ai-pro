@@ -289,6 +289,33 @@ async function main() {
       }
       check("signed-out visitors see no WhatsApp link (home, services, service page)", waLinks.length === 0, waLinks.join(" | ") || "none");
 
+      // Schengen pages: hub and country pages render with one H1, their canonical, the CTA, structured data, links to
+      // the other countries, and no horizontal scroll on a phone (Arabic, right to left).
+      const schengenIssues = [];
+      for (const path of ["/en/schengen-visa", "/fr/schengen-visa/spain", "/ar/schengen-visa/netherlands", "/en/schengen-visa/liechtenstein"]) {
+        const p = await browser.newPage({ viewport: { width: 375, height: 760 }, isMobile: true });
+        const res = await p.goto(`${base}${path}`, { waitUntil: "domcontentloaded" });
+        const info = await p.evaluate(() => ({
+          h1: document.querySelectorAll("h1").length,
+          canonical: document.querySelector('link[rel="canonical"]')?.getAttribute("href") ?? "",
+          ld: [...document.querySelectorAll('script[type="application/ld+json"]')].map((x) => x.textContent ?? ""),
+          countryLinks: document.querySelectorAll('a[href*="/schengen-visa/"]').length,
+          apply: document.querySelectorAll('a[href*="/apply"]').length,
+          overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+          dir: document.documentElement.dir,
+        }));
+        const ldOk = info.ld.some((t) => t.includes('"FAQPage"')) && info.ld.some((t) => t.includes('"BreadcrumbList"'));
+        if (res?.status() !== 200 || info.h1 !== 1 || !info.canonical.endsWith(path) || !ldOk || info.countryLinks < 28 || info.apply < 1 || info.overflow > 1 || (path.startsWith("/ar") && info.dir !== "rtl")) {
+          schengenIssues.push(`${path}: status=${res?.status()} h1=${info.h1} canonical=${info.canonical} ld=${ldOk} links=${info.countryLinks} apply=${info.apply} overflow=${info.overflow} dir=${info.dir}`);
+        }
+        await p.close();
+      }
+      const missing = await (await fetch(`${base}/en/schengen-visa/narnia`)).status;
+      check("Schengen hub and country pages render on a phone with SEO tags, CTA and links", schengenIssues.length === 0 && missing === 404, schengenIssues.join(" | ") || `unknown country -> ${missing}`);
+      const sitemap = await (await fetch(`${base}/sitemap.xml`)).text();
+      const sitemapCount = (sitemap.match(/<loc>[^<]*\/schengen-visa(\/[a-z-]+)?<\/loc>/g) ?? []).length;
+      check("the sitemap lists the Schengen hub and the 29 countries in 3 languages", sitemapCount === 90, `${sitemapCount} entries`);
+
       // Telegram is shown to everyone when it is configured: the floating button and the footer link.
       if (process.env.NEXT_PUBLIC_TELEGRAM_URL) {
         const tg = await browser.newPage({ viewport: { width: 375, height: 760 }, isMobile: true });

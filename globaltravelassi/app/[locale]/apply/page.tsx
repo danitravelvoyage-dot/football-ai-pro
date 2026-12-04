@@ -8,7 +8,7 @@ import { requireCustomer } from "@/lib/auth";
 import { getActiveServices, getServiceBySlug } from "@/lib/queries";
 import { formMessages } from "@/lib/validation/messages";
 import { createApplicationAction } from "@/lib/actions/applications";
-import { serviceTitle } from "@/lib/catalog";
+import { applyHref, serviceTitle } from "@/lib/catalog";
 import { ActionForm } from "@/components/forms/ActionForm";
 import { CheckboxField, SelectField, TextAreaField, TextField } from "@/components/forms/Fields";
 import { Alert, Container, Section, SectionHeading } from "@/components/ui";
@@ -20,15 +20,17 @@ export default async function ApplyPage({
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ service?: string; utm_source?: string }>;
+  searchParams: Promise<{ service?: string; utm_source?: string; destination?: string }>;
 }) {
   const { locale: raw } = await params;
   if (!isLocale(raw)) notFound();
   const locale = raw as Locale;
   const dict = getDictionary(locale);
-  const { service: slug, utm_source: source } = await searchParams;
+  const { service: slug, utm_source: source, destination: rawDestination } = await searchParams;
+  // A country page passes its ISO code so the destination is preselected. Anything not in the list is ignored.
+  const destination = rawDestination && (countryCodes as readonly string[]).includes(rawDestination) ? rawDestination : undefined;
   const selected = slug ? await getServiceBySlug(slug) : null;
-  await requireCustomer(locale, `/${locale}/apply${slug ? `?service=${encodeURIComponent(slug)}` : ""}`);
+  await requireCustomer(locale, applyHref(locale, { service: slug, destination }));
 
   const services = await getActiveServices();
   const countries = countryCodes
@@ -75,7 +77,7 @@ export default async function ApplyPage({
                 <div className="grid gap-5 sm:grid-cols-3">
                   <SelectField name="nationality" label={dict.apply.fields.nationality} options={countries} placeholder={dict.common.none} required />
                   <SelectField name="countryOfResidence" label={dict.apply.fields.countryOfResidence} options={countries} placeholder={dict.common.none} required defaultValue="DZ" />
-                  <SelectField name="destinationCountry" label={dict.apply.fields.destinationCountry} options={countries} placeholder={dict.common.none} required />
+                  <SelectField name="destinationCountry" label={dict.apply.fields.destinationCountry} options={countries} placeholder={dict.common.none} defaultValue={destination} required />
                 </div>
               </fieldset>
 
