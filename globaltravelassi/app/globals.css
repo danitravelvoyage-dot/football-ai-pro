@@ -43,7 +43,8 @@
 .admin-theme[data-theme="light"] { color-scheme: light; }
 
 /* The customer WhatsApp button is for visitors. In the admin area it only covers controls (pagination, forms). */
-body:has([data-admin-root]) .whatsapp-float { display: none; }
+body:has([data-admin-root]) .whatsapp-float,
+body:has([data-admin-root]) .telegram-float { display: none; }
 
 html {
   scroll-behavior: smooth;

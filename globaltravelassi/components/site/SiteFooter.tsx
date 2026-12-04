@@ -5,6 +5,7 @@ import { Logo } from "@/components/ui";
 import { siteConfig, whatsappLink } from "@/lib/config";
 import { CookieSettingsButton } from "@/components/site/AnalyticsConsent";
 import { consentCopy } from "@/lib/analytics/consent";
+import { telegramCopy } from "@/lib/contact/telegram";
 
 export function SiteFooter({ locale, dict, signedIn = false }: { locale: Locale; dict: Dict; signedIn?: boolean }) {
   // WhatsApp is offered only to signed-in visitors.
@@ -25,6 +26,11 @@ export function SiteFooter({ locale, dict, signedIn = false }: { locale: Locale;
           {wa && (
             <a href={wa} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-gold-300 hover:text-gold-400">
               {dict.footer.whatsapp} →
+            </a>
+          )}
+          {siteConfig.telegramUrl && (
+            <a href={siteConfig.telegramUrl} target="_blank" rel="noopener noreferrer" className="mt-3 block text-gold-300 hover:text-gold-400">
+              {telegramCopy[locale].footer} →
             </a>
           )}
         </div>

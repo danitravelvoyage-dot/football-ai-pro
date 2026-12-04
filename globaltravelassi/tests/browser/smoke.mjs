@@ -288,6 +288,17 @@ async function main() {
         await p.close();
       }
       check("signed-out visitors see no WhatsApp link (home, services, service page)", waLinks.length === 0, waLinks.join(" | ") || "none");
+
+      // Telegram is shown to everyone when it is configured: the floating button and the footer link.
+      if (process.env.NEXT_PUBLIC_TELEGRAM_URL) {
+        const tg = await browser.newPage({ viewport: { width: 375, height: 760 }, isMobile: true });
+        await tg.goto(`${base}/ar`, { waitUntil: "domcontentloaded" });
+        const floatVisible = await tg.locator(".telegram-float").isVisible();
+        const links = await tg.locator('a[href^="https://t.me/"]').count();
+        const box = await tg.locator(".telegram-float").boundingBox();
+        check("signed-out visitors see the Telegram button and footer link", floatVisible && links >= 2 && box !== null && box.x >= 0 && box.x + box.width <= 375, `visible=${floatVisible} links=${links}`);
+        await tg.close();
+      }
     } finally {
       await browser.close();
     }

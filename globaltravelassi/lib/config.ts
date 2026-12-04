@@ -1,4 +1,5 @@
 import { validMeasurementId } from "@/lib/analytics/consent";
+import { validTelegramUrl } from "@/lib/contact/telegram";
 
 // Only PUBLIC values are read here. Never add a secret (service-role key, database password)
 // to this project: anything prefixed NEXT_PUBLIC_ is shipped to every visitor's browser.
@@ -8,6 +9,8 @@ export const siteConfig = {
   supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL ?? "",
   supabaseAnonKey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "",
   whatsappNumber: (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(/\D/g, ""),
+  /** Public Telegram group or channel link, shown to every visitor. Empty hides it. */
+  telegramUrl: validTelegramUrl(process.env.NEXT_PUBLIC_TELEGRAM_URL),
   /** Public business email shown on the legal pages. Not a secret; set per environment. */
   contactEmail: (process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "").trim(),
   /** Google Analytics 4 measurement ID (G-…). Empty means Analytics and its consent banner are off. */

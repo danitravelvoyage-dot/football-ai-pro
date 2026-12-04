@@ -6,6 +6,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { WhatsAppFloat } from "@/components/site/WhatsAppFloat";
+import { TelegramFloat } from "@/components/site/TelegramFloat";
 import { siteConfig } from "@/lib/config";
 import { AnalyticsConsent } from "@/components/site/AnalyticsConsent";
 
@@ -43,6 +44,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
       <SiteFooter locale={locale} dict={dict} signedIn={Boolean(user)} />
       {/* WhatsApp contact is offered only after sign-up, so requests come through the site first. */}
       {user && <WhatsAppFloat locale={locale} />}
+      <TelegramFloat locale={locale} raised={Boolean(user && siteConfig.whatsappNumber)} />
       <AnalyticsConsent locale={locale} measurementId={siteConfig.gaMeasurementId} />
     </>
   );
