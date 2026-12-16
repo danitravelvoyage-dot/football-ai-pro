@@ -10,9 +10,14 @@ sys.path.insert(0, sys.argv[1])
 from plan_data import QUARTERS, CUSTOMERS, SCENARIOS, ROADMAP, MARKET  # noqa: E402
 
 OUT = sys.argv[2]
-NAVY, GOLD, MIST, INK, MUTED = "#14213d", "#a87a1f", "#dde1ea", "#14213d", "#5a6478"
-SCEN_COL = {"Low": "#9aa5bb", "Base": NAVY, "High": GOLD}
-plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "axes.edgecolor": MUTED, "axes.labelcolor": INK,
+FONTS = sys.argv[3] if len(sys.argv) > 3 else None
+if FONTS:
+    from matplotlib import font_manager
+    for f in ["Cairo-Regular.ttf", "Cairo-SemiBold.ttf", "Cairo-Bold.ttf"]:
+        font_manager.fontManager.addfont(f"{FONTS}/{f}")
+NAVY, GOLD, MIST, INK, MUTED = "#0e2140", "#c7a665", "#e5e8ee", "#0e2140", "#4f6fa8"
+SCEN_COL = {"Low": "#aabbd9", "Base": NAVY, "High": GOLD}
+plt.rcParams.update({"font.family": "Cairo" if FONTS else "DejaVu Sans", "font.size": 9, "axes.edgecolor": MUTED, "axes.labelcolor": INK,
                      "xtick.color": INK, "ytick.color": INK, "axes.spines.top": False, "axes.spines.right": False})
 
 
@@ -42,7 +47,7 @@ cost = [SCENARIOS[n]["costs_total"] for n in names]
 res = [r - c for r, c in zip(rev, cost)]
 x = range(len(names))
 w = 0.26
-for i, (vals, lab, col) in enumerate([(rev, "Revenue", NAVY), (cost, "Costs", "#9aa5bb"), (res, "Result before owner pay and tax", GOLD)]):
+for i, (vals, lab, col) in enumerate([(rev, "Revenue", NAVY), (cost, "Costs", "#aabbd9"), (res, "Result before owner pay and tax", GOLD)]):
     xs = [p + (i - 1) * w for p in x]
     ax.bar(xs, vals, w, label=lab, color=col)
     for xx, v in zip(xs, vals):
@@ -89,9 +94,9 @@ for li, lane in enumerate(lanes):
         if not item:
             continue
         box = FancyBboxPatch((q + 0.05, y + 0.08), 0.9, 0.68, boxstyle="round,pad=0.01,rounding_size=0.06",
-                             fc="#f3ead6" if lane == "Gate" else "#eef2f8", ec=GOLD if lane == "Gate" else NAVY, lw=0.8)
+                             fc="#faf3e2" if lane == "Gate" else "#eef2f8", ec=GOLD if lane == "Gate" else NAVY, lw=0.8)
         ax.add_patch(box)
-        ax.text(q + 0.5, y + 0.42, textwrap.fill(item, 24), ha="center", va="center", fontsize=6.6, color=INK, linespacing=1.15)
+        ax.text(q + 0.5, y + 0.42, textwrap.fill(item, 24), ha="center", va="center", fontsize=6.6, color=INK, linespacing=0.95)
 fig.subplots_adjust(left=0.14, right=0.99, top=0.95, bottom=0.02)
 fig.savefig(f"{OUT}/roadmap.png")
 plt.close(fig)

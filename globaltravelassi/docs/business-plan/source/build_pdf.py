@@ -1,4 +1,5 @@
-"""Builds GLOBALTRAVELASSI_Business_Plan_2027.pdf. Usage: python3 build_pdf.py <data dir> <charts dir> <output pdf>"""
+"""Builds GLOBALTRAVELASSI_Business_Plan_2027.pdf in the brand identity (logo, navy and champagne, Playfair Display and Cairo).
+Usage: python3 build_pdf.py <data dir> <charts dir> <output pdf> <fonts dir>"""
 import sys
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_LEFT
@@ -14,27 +15,34 @@ sys.path.insert(0, sys.argv[1])
 from plan_data import AVG_ORDER_EUR, COSTS, CUSTOMERS, QUARTERS, SCENARIOS, SOURCES  # noqa: E402
 
 CHARTS, OUT = sys.argv[2], sys.argv[3]
-F = "/usr/share/fonts/truetype/dejavu/"
-pdfmetrics.registerFont(TTFont("Sans", F + "DejaVuSans.ttf"))
-pdfmetrics.registerFont(TTFont("Sans-Bold", F + "DejaVuSans-Bold.ttf"))
-pdfmetrics.registerFont(TTFont("Serif-Bold", F + "DejaVuSerif-Bold.ttf"))
+F = sys.argv[4].rstrip("/") + "/"
+# Brand fonts (app/layout.tsx): Cairo for text, Playfair Display for display type.
+pdfmetrics.registerFont(TTFont("Sans", F + "Cairo-Regular.ttf"))
+pdfmetrics.registerFont(TTFont("Sans-Bold", F + "Cairo-Bold.ttf"))
+pdfmetrics.registerFont(TTFont("Sans-Semi", F + "Cairo-SemiBold.ttf"))
+pdfmetrics.registerFont(TTFont("Serif-Bold", F + "PlayfairDisplay-SemiBold.ttf"))
+pdfmetrics.registerFont(TTFont("Display-Bold", F + "PlayfairDisplay-Bold.ttf"))
 pdfmetrics.registerFontFamily("Sans", normal="Sans", bold="Sans-Bold", italic="Sans", boldItalic="Sans-Bold")
 
-NAVY = colors.HexColor("#14213d")
-GOLD = colors.HexColor("#a87a1f")
-GOLD_SOFT = colors.HexColor("#f3ead6")
-MIST = colors.HexColor("#dde1ea")
-MUTED = colors.HexColor("#5a6478")
+# Brand palette (tailwind.config.ts): navy 800/950, champagne 300/500/600/100, mist 200, navy 50/500.
+NAVY = colors.HexColor("#0e2140")
+NAVY_DEEP = colors.HexColor("#050d1b")
+GOLD = colors.HexColor("#a2843f")       # champagne-600: gold text on white
+CHAMPAGNE = colors.HexColor("#c7a665")  # champagne-500: rules, bullets
+CHAMPAGNE_LIGHT = colors.HexColor("#e8d39e")  # champagne-300: logo on navy
+GOLD_SOFT = colors.HexColor("#faf3e2")
+MIST = colors.HexColor("#e5e8ee")
+MUTED = colors.HexColor("#2f4f86")
 PALE = colors.HexColor("#eef2f8")
 
-body = ParagraphStyle("body", fontName="Sans", fontSize=9.6, leading=14, textColor=NAVY, spaceAfter=6, alignment=TA_LEFT)
+body = ParagraphStyle("body", fontName="Sans", fontSize=9.6, leading=14.6, textColor=NAVY, spaceAfter=6, alignment=TA_LEFT)
 small = ParagraphStyle("small", parent=body, fontSize=8, leading=11, textColor=MUTED)
 cell = ParagraphStyle("cell", parent=body, fontSize=8.6, leading=11.5, spaceAfter=0)
 cellb = ParagraphStyle("cellb", parent=cell, fontName="Sans-Bold")
-h1 = ParagraphStyle("h1", fontName="Serif-Bold", fontSize=19, leading=24, textColor=NAVY, spaceBefore=2, spaceAfter=10)
+h1 = ParagraphStyle("h1", fontName="Serif-Bold", fontSize=20, leading=25, textColor=NAVY, spaceBefore=2, spaceAfter=10)
 h2 = ParagraphStyle("h2", fontName="Sans-Bold", fontSize=11.5, leading=15, textColor=NAVY, spaceBefore=10, spaceAfter=5)
 lead = ParagraphStyle("lead", parent=body, fontSize=10.6, leading=15.5)
-eyebrow = ParagraphStyle("eyebrow", fontName="Sans-Bold", fontSize=8, leading=10, textColor=GOLD, spaceAfter=4)
+eyebrow = ParagraphStyle("eyebrow", fontName="Sans-Bold", fontSize=8, leading=10, textColor=GOLD, spaceAfter=4, charSpace=1.6)
 
 
 def eur(v):
@@ -47,7 +55,7 @@ def P(text, style=body):
 
 def bullets(items, style=body):
     return ListFlowable([ListItem(P(i, style), leftIndent=12, value="•") for i in items], bulletType="bullet",
-                        start="•", leftIndent=12, bulletColor=GOLD, bulletFontName="Sans")
+                        start="•", leftIndent=12, bulletColor=CHAMPAGNE, bulletFontName="Sans")
 
 
 def numbered(items):
@@ -87,39 +95,94 @@ def section(eyebrow_text, title):
 W = A4[0] - 40 * mm  # text width
 
 
+def draw_mark(c, x, y, size, color):
+    """The brand mark (components/ui.tsx LogoMark): a travel gate inside a compass ring, drawn from its 48x48 SVG."""
+    k = size / 48.0
+    X = lambda v: x + v * k  # noqa: E731
+    Y = lambda v: y + (48 - v) * k  # noqa: E731
+    c.saveState()
+    c.setStrokeColor(color)
+    c.setFillColor(color)
+    c.setLineCap(1)
+    c.setStrokeAlpha(0.45)
+    c.setLineWidth(1.25 * k)
+    c.circle(X(24), Y(24), 22.25 * k, stroke=1, fill=0)
+    c.setStrokeAlpha(1)
+    c.setLineWidth(2.2 * k)
+    p = c.beginPath()
+    p.moveTo(X(13), Y(37))
+    p.lineTo(X(13), Y(23))
+    p.arcTo(X(13), Y(34), X(35), Y(12), startAng=180, extent=-180)
+    p.lineTo(X(35), Y(37))
+    c.drawPath(p, stroke=1, fill=0)
+    c.setStrokeAlpha(0.7)
+    c.setLineWidth(1.2 * k)
+    for (a, b, cc, d) in [(24, 5.5, 24, 10.5), (24, 37.5, 24, 42.5), (5.5, 24, 10.5, 24), (37.5, 24, 42.5, 24)]:
+        c.line(X(a), Y(b), X(cc), Y(d))
+    c.circle(X(24), Y(18.5), 1.9 * k, stroke=0, fill=1)
+    c.restoreState()
+
+
+def draw_wordmark(c, x, y, size, color):
+    """GLOBALTRAVELASSI in Playfair Display, upper case, tracked 0.18em, as in the site header."""
+    c.saveState()  # character spacing is graphics state: keep it inside the wordmark
+    t = c.beginText(x, y)
+    t.setFont("Serif-Bold", size)
+    t.setCharSpace(size * 0.18)
+    t.setFillColor(color)
+    t.textOut("GLOBALTRAVELASSI")
+    c.drawText(t)
+    c.restoreState()
+
+
 def on_page(c, doc):
     c.saveState()
-    c.setFillColor(GOLD)
-    c.rect(20 * mm, A4[1] - 14 * mm, W, 0.6, stroke=0, fill=1)
+    draw_mark(c, 20 * mm, A4[1] - 14.2 * mm, 6.5 * mm, NAVY)
+    draw_wordmark(c, 28.5 * mm, A4[1] - 11.6 * mm, 7.5, NAVY)
     c.setFont("Sans", 7.5)
     c.setFillColor(MUTED)
-    c.drawString(20 * mm, A4[1] - 12 * mm, "GLOBALTRAVELASSI · Business plan 2027")
+    c.drawRightString(A4[0] - 20 * mm, A4[1] - 11.6 * mm, "Business plan 2027")
+    c.setFillColor(CHAMPAGNE)
+    c.rect(20 * mm, A4[1] - 16 * mm, W, 0.7, stroke=0, fill=1)
+    c.setFillColor(MUTED)
     c.drawRightString(A4[0] - 20 * mm, 12 * mm, f"{doc.page}")
-    c.drawString(20 * mm, 12 * mm, "Confidential · prepared December 2026")
+    c.drawString(20 * mm, 12 * mm, "Internal · for the GLOBALTRAVELASSI team · December 2026")
     c.restoreState()
 
 
 def on_cover(c, doc):
     c.saveState()
-    c.setFillColor(NAVY)
+    c.setFillColor(NAVY_DEEP)
     c.rect(0, 0, A4[0], A4[1], stroke=0, fill=1)
-    c.setFillColor(GOLD)
-    c.rect(20 * mm, A4[1] - 118 * mm, 30 * mm, 1.2, stroke=0, fill=1)
-    c.setFont("Sans-Bold", 9)
-    c.drawString(20 * mm, A4[1] - 70 * mm, "BUSINESS PLAN")
+    c.setFillColor(NAVY)
+    c.rect(0, 0, A4[0], A4[1] * 0.42, stroke=0, fill=1)
+    # brand lock-up, as in the site header
+    draw_mark(c, 20 * mm, A4[1] - 52 * mm, 22 * mm, CHAMPAGNE_LIGHT)
+    draw_wordmark(c, 47 * mm, A4[1] - 43.5 * mm, 15, colors.white)
+    c.setFillColor(CHAMPAGNE)
+    c.rect(20 * mm, A4[1] - 74 * mm, 34 * mm, 1.2, stroke=0, fill=1)
+    c.saveState()
+    t = c.beginText(20 * mm, A4[1] - 92 * mm)
+    t.setFont("Sans-Bold", 9.5)
+    t.setCharSpace(2.4)
+    t.setFillColor(CHAMPAGNE)
+    t.textOut("BUSINESS PLAN")
+    c.drawText(t)
+    c.restoreState()
     c.setFillColor(colors.white)
-    c.setFont("Serif-Bold", 34)
-    c.drawString(20 * mm, A4[1] - 88 * mm, "GLOBALTRAVELASSI")
-    c.setFont("Serif-Bold", 22)
-    c.drawString(20 * mm, A4[1] - 104 * mm, "Plan for 2027")
-    c.setFont("Sans", 11)
-    c.setFillColor(colors.HexColor("#c9d1e0"))
-    for i, line in enumerate(["Schengen visa appointment and file assistance",
-                              "for Algerian applicants, with flight, hotel and itinerary bookings",
-                              "",
-                              "www.globaltravelassi.online",
-                              "Prepared December 2026 · Figures marked as estimates are planning assumptions"]):
-        c.drawString(20 * mm, A4[1] - 132 * mm - i * 7 * mm, line)
+    c.setFont("Display-Bold", 44)
+    c.drawString(20 * mm, A4[1] - 112 * mm, "Plan for 2027")
+    c.setFont("Sans", 12.5)
+    c.setFillColor(colors.HexColor("#d5deec"))
+    c.drawString(20 * mm, A4[1] - 126 * mm, "Schengen visa appointment and file assistance for Algerian applicants,")
+    c.drawString(20 * mm, A4[1] - 133 * mm, "with flight, hotel and itinerary bookings.")
+    c.setFont("Sans-Semi", 10)
+    c.setFillColor(CHAMPAGNE_LIGHT)
+    c.drawString(20 * mm, 52 * mm, "www.globaltravelassi.online")
+    c.setFont("Sans", 9)
+    c.setFillColor(colors.HexColor("#aabbd9"))
+    c.drawString(20 * mm, 45 * mm, "Internal document for the GLOBALTRAVELASSI team · December 2026")
+    c.drawString(20 * mm, 39.5 * mm, "Figures marked as estimates are planning assumptions, not results.")
     c.restoreState()
 
 
