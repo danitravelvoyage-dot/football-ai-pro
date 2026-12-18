@@ -13,6 +13,7 @@ Set these in the hosting provider, or in a local `.env.local` that is never comm
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | no | `G-XXXXXXXXXX` | Google Analytics 4 measurement ID. Empty: no Analytics and no consent banner. Set: banner on public pages; Analytics loads only after consent. |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | yes | `3197010282869` | Digits only, with the country code. Used for all WhatsApp links, which are shown to signed-in visitors only. |
 | `NEXT_PUBLIC_TELEGRAM_URL` | no | `https://t.me/globaltravelassi` | Public Telegram group or channel: a t.me link, a t.me invite link or `@name`. Shown to every visitor (floating button and footer). Empty or invalid hides it. |
+| `NEXT_PUBLIC_TIKTOK_URL` | no | `https://www.tiktok.com/@globaltravelassi.16` | Public TikTok profile shown in the footer. Empty keeps the official account; an invalid value is ignored. |
 
 Note on the WhatsApp number: the owner confirmed `+31 97010282869` on 2026-12-04 (it replaces the earlier `+8485462510`). A wrong country code sends customers to the wrong person, so check it again whenever the number changes.
 

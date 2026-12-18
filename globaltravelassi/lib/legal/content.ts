@@ -86,7 +86,7 @@ const ar: Pages = {
       },
       {
         heading: "الأسعار",
-        paragraphs: ["الأسعار تُعرض عند الطلب (السعر عند الطلب). يُؤكد السعر ومحتوى الخدمة كتابيًا قبل أن تلتزم بأي مبلغ."],
+        paragraphs: ["يُعرض سعر كل خدمة في صفحتها، وبعض الخدمات تُشير إلى «السعر عند الطلب». يُؤكد السعر النهائي ومحتوى الخدمة كتابيًا قبل أن تلتزم بأي مبلغ. رسوم التأشيرة ورسوم خدمة مركز التأشيرات لا تدخل في أسعارنا."],
       },
       {
         heading: "مسؤوليتك",
@@ -184,7 +184,7 @@ const fr: Pages = {
     sections: [
       { heading: "Nature du service", paragraphs: ["Nous aidons à préparer les dossiers de visa, à organiser les voyages et à donner des conseils. Nous ne sommes pas une autorité publique et ne faisons pas partie d’une ambassade, d’un consulat, d’une compagnie aérienne ou d’un hôtel, et nous n’avons aucun partenariat officiel avec eux, sauf mention explicite."] },
       { heading: "Aucune garantie", paragraphs: ["Nous ne garantissons ni l’obtention d’un visa, ni un rendez-vous, ni une réservation, et nous n’affichons aucun taux de réussite. La décision finale appartient aux autorités et aux prestataires."] },
-      { heading: "Prix", paragraphs: ["Les prix sont indiqués sur demande (« prix sur demande »). Le prix et le contenu de la prestation sont confirmés par écrit avant tout engagement financier."] },
+      { heading: "Prix", paragraphs: ["Le prix de chaque service est affiché sur sa page ; certains services indiquent « prix sur demande ». Le prix final et le contenu de la prestation sont confirmés par écrit avant tout engagement financier. Les frais de visa et les frais de service du centre de visa ne sont pas inclus dans nos prix."] },
       { heading: "Votre responsabilité", paragraphs: ["Vous êtes responsable de l’exactitude des informations et des documents fournis, ainsi que de votre adresse e-mail et de votre numéro WhatsApp."] },
       { heading: "Demandes et annulation", paragraphs: ["L’envoi du formulaire crée une demande visible dans votre compte. Vous ou nous pouvons mettre fin à la demande à tout moment. Les conditions de remboursement sont propres à chaque prestation et confirmées par écrit avant votre engagement."] },
       { heading: "Communication", paragraphs: ["Les échanges par WhatsApp sont effectués manuellement par notre équipe ; nous n’envoyons pas de messages WhatsApp automatiques. Nous envoyons par e-mail les notifications liées à votre demande."] },
@@ -254,7 +254,7 @@ const en: Pages = {
     sections: [
       { heading: "What the service is", paragraphs: ["We help prepare visa files, organise travel and give advice. We are not a government body, and we are not part of any embassy, consulate, airline or hotel. We have no official partnership with them unless we say so explicitly."] },
       { heading: "No guarantees", paragraphs: ["We do not guarantee a visa, an appointment or a booking, and we do not publish any success rate. The final decision belongs to the authorities and the providers."] },
-      { heading: "Prices", paragraphs: ["Prices are shown on request (“price on request”). The price and the content of the service are confirmed in writing before you commit to any payment."] },
+      { heading: "Prices", paragraphs: ["Each service shows its price on its page; some services say “price on request”. The final price and the content of the service are confirmed in writing before you commit to any payment. Visa fees and the visa centre’s service fee are not included in our prices."] },
       { heading: "Your responsibilities", paragraphs: ["You are responsible for the accuracy of the information and documents you provide, and for your email address and WhatsApp number."] },
       { heading: "Requests and cancellation", paragraphs: ["Sending the form creates a request that appears in your account. You or we can end a request at any time. Refund conditions depend on each service and are confirmed in writing before you commit."] },
       { heading: "Communication", paragraphs: ["WhatsApp conversations are handled manually by our team. We do not send automatic WhatsApp messages. We send email notifications about your request."] },
