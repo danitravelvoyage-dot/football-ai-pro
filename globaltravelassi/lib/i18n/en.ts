@@ -19,9 +19,9 @@ export const en = {
     confirmDelete: "Are you sure you want to delete this?", none: "None", today: "Today",
   },
   home: {
-    eyebrow: "Algeria · North Africa · Europe",
-    title: "Your visa and your Europe trip, planned step by step by experts.",
-    subtitle: "Send us your details once. Our advisers check your file, tell you exactly which documents you need, book your appointment and follow your request until the end.",
+    eyebrow: "From Algeria · Visa files",
+    title: "Your visa file, complete and stress-free.",
+    subtitle: "We gather your documents, check them and follow your request with you until the decision.",
     primaryCta: "Start my request",
     whatsappCta: "Chat with us on WhatsApp",
     trustTitle: "Why travellers trust GLOBALTRAVELASSI",

@@ -45,6 +45,9 @@ const config: Config = {
           500: "#c7a665",
           600: "#a2843f",
         },
+        /** Passport paper (public site background and cards) and the red of the visa stamp. */
+        paper: { 50: "#fbf7ef", 100: "#f4eee2", 200: "#eae0cb", 300: "#d8cbb0" },
+        stamp: { 500: "#c2412d", 600: "#a83623" },
         mist: {
           50: "#fafafb",
           100: "#f3f4f7",
@@ -58,7 +61,7 @@ const config: Config = {
       ringColor: { navy: navyRole("line") },
       fontFamily: {
         sans: ["var(--font-body)", "Cairo", "system-ui", "sans-serif"],
-        display: ["var(--font-display)", "Georgia", "serif"],
+        display: ["var(--font-display)", "var(--font-body)", "Georgia", "serif"],
       },
       keyframes: {
         fadeUp: { "0%": { opacity: "0", transform: "translateY(24px)" }, "100%": { opacity: "1", transform: "translateY(0)" } },

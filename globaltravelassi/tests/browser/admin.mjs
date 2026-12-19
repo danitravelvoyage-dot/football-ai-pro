@@ -273,7 +273,7 @@ async function main() {
 
       const publicPage = await open(browser, "/en", { as: null, theme: "dark" });
       const publicTheme = await publicPage.page.evaluate(() => ({ root: document.querySelector("[data-admin-root]") !== null, bg: getComputedStyle(document.body).backgroundColor }));
-      check("the public site ignores the admin theme cookie", !publicTheme.root && publicTheme.bg === "rgb(255, 255, 255)", publicTheme.bg);
+      check("the public site ignores the admin theme cookie", !publicTheme.root && publicTheme.bg === "rgb(244, 238, 226)" /* passport paper, not the dark admin theme */, publicTheme.bg);
       await publicPage.context.close();
     }
 

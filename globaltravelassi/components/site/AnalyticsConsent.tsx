@@ -72,18 +72,18 @@ export function AnalyticsConsent({ locale, measurementId }: { locale: Locale; me
       role="dialog"
       aria-live="polite"
       aria-label={copy.settings}
-      className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-2xl rounded-2xl border border-white/10 bg-navy-950/95 p-4 text-sm text-navy-100 shadow-2xl backdrop-blur sm:p-5"
+      className="fixed inset-x-3 bottom-[84px] z-50 mx-auto flex max-w-2xl flex-col gap-2 rounded-2xl border border-navy-800 bg-paper-50 p-3 text-xs text-navy-700 shadow-xl sm:flex-row sm:items-center sm:gap-4 md:bottom-3 md:text-sm"
       style={{ marginBottom: "env(safe-area-inset-bottom, 0px)" }}
     >
-      <p className="leading-relaxed">
+      <p className="line-clamp-2 flex-1 leading-relaxed sm:line-clamp-none">
         {copy.text}{" "}
-        <Link href={`/${locale}/cookies`} className="text-gold-300 underline underline-offset-2 hover:text-gold-400">{copy.more}</Link>
+        <Link href={`/${locale}/cookies`} className="font-semibold text-stamp-500 underline underline-offset-2">{copy.more}</Link>
       </p>
-      <div className="mt-4 flex flex-wrap gap-3">
-        <button type="button" onClick={() => choose("granted")} className="rounded-full bg-gold-400 px-5 py-2 font-semibold text-navy-950 hover:bg-gold-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-300">
+      <div className="flex shrink-0 gap-2">
+        <button type="button" onClick={() => choose("granted")} className="flex-1 rounded-xl bg-navy-800 px-4 py-2 font-semibold text-paper-100 hover:bg-navy-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-500">
           {copy.accept}
         </button>
-        <button type="button" onClick={() => choose("denied")} className="rounded-full border border-white/25 px-5 py-2 font-semibold text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-300">
+        <button type="button" onClick={() => choose("denied")} className="flex-1 rounded-xl border border-navy-800 px-4 py-2 font-semibold text-navy-800 hover:bg-paper-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-500">
           {copy.decline}
         </button>
       </div>

@@ -21,9 +21,9 @@ export const fr: Dict = {
     confirmDelete: "Voulez-vous vraiment supprimer ceci ?", none: "Aucun", today: "Aujourd’hui",
   },
   home: {
-    eyebrow: "Algérie · Afrique du Nord · Europe",
-    title: "Votre visa et votre voyage en Europe, préparés étape par étape par des experts.",
-    subtitle: "Envoyez vos informations une seule fois. Nos conseillers vérifient votre dossier, vous indiquent précisément les documents nécessaires, réservent votre rendez-vous et suivent votre demande jusqu’au bout.",
+    eyebrow: "Depuis l’Algérie · Dossiers visa",
+    title: "Votre dossier visa, complet et sans stress.",
+    subtitle: "Nous rassemblons vos documents, les vérifions et suivons votre demande avec vous jusqu’à la décision.",
     primaryCta: "Démarrer ma demande",
     whatsappCta: "Discuter sur WhatsApp",
     trustTitle: "Pourquoi les voyageurs font confiance à GLOBALTRAVELASSI",

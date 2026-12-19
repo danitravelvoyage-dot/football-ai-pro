@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
-import { Cairo, Playfair_Display } from "next/font/google";
+import { Fraunces, Readex_Pro } from "next/font/google";
 import { isLocale, defaultLocale, textDirection, type Locale } from "@/lib/i18n/config";
 import { siteConfig } from "@/lib/config";
 import "./globals.css";
@@ -8,8 +8,9 @@ import "./globals.css";
 // Content (services, prices, request status) must always be fresh: render on every request.
 export const dynamic = "force-dynamic";
 
-const body = Cairo({ subsets: ["arabic", "latin"], weight: ["400", "500", "600", "700"], variable: "--font-body", display: "swap" });
-const display = Playfair_Display({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-display", display: "swap" });
+// Passport style: Readex Pro (Arabic and Latin) for text, Fraunces for Latin headings and the wordmark.
+const body = Readex_Pro({ subsets: ["arabic", "latin"], weight: ["400", "500", "600", "700"], variable: "--font-body", display: "swap" });
+const display = Fraunces({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-display", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0e2140",
+  themeColor: "#f4eee2",
   width: "device-width",
   initialScale: 1,
 };

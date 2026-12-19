@@ -42,9 +42,23 @@
 }
 .admin-theme[data-theme="light"] { color-scheme: light; }
 
+/* The admin area keeps its white surfaces (and its own dark theme). */
+body:has([data-admin-root]) { background: #ffffff; --surface: 255 255 255; }
+
+/* Passport card: a solid ink border with a dashed gold frame inside. */
+.passport-card { position: relative; border: 1.5px solid #0e2140; }
+.passport-card::before { content: ""; position: absolute; inset: 7px; border: 1px dashed #a2843f; border-radius: inherit; pointer-events: none; }
+
+/* Ticket: a dashed tear line between the main part and the stub. */
+.ticket-stub { border-inline-start: 1.5px dashed #0e2140; }
+
+/* On phones the action bar is fixed at the bottom: keep the end of the page above it. */
+@media (max-width: 767px) { body:not(:has([data-admin-root])) { padding-bottom: 76px; } }
+
 /* The customer WhatsApp button is for visitors. In the admin area it only covers controls (pagination, forms). */
 body:has([data-admin-root]) .whatsapp-float,
-body:has([data-admin-root]) .telegram-float { display: none; }
+body:has([data-admin-root]) .telegram-float,
+body:has([data-admin-root]) .mobile-actionbar { display: none; }
 
 html {
   scroll-behavior: smooth;
@@ -53,8 +67,9 @@ html {
 }
 
 body {
-  background: #ffffff;
+  background: #f4eee2;
   color: #0e2140;
+  --surface: 251 247 239;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }

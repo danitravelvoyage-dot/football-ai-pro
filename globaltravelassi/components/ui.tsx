@@ -11,7 +11,7 @@ export function Container({ children, className }: { children: ReactNode; classN
 
 export function Section({ children, className, id, dark }: { children: ReactNode; className?: string; id?: string; dark?: boolean }) {
   return (
-    <section id={id} className={cx("py-16 sm:py-24", dark ? "bg-navy-900 text-white" : "bg-white text-navy-900", className)}>
+    <section id={id} className={cx("py-16 sm:py-24", dark ? "bg-navy-900 text-white" : "bg-transparent text-navy-900", className)}>
       {children}
     </section>
   );
@@ -30,11 +30,14 @@ export function SectionHeading({ eyebrow, title, subtitle, dark, align = "start"
   );
 }
 
-type ButtonVariant = "gold" | "navy" | "outline" | "ghost" | "whatsapp";
+type ButtonVariant = "gold" | "navy" | "outline" | "ghost" | "whatsapp" | "ink" | "stamp" | "line";
 const buttonBase =
   "inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-semibold transition duration-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300/60 disabled:cursor-not-allowed disabled:opacity-60";
 const buttonVariants: Record<ButtonVariant, string> = {
   gold: "bg-gradient-to-b from-gold-400 to-gold-500 text-navy-950 shadow-lg shadow-gold-500/20 hover:-translate-y-0.5 hover:shadow-gold-400/40",
+  ink: "rounded-2xl bg-navy-800 text-paper-100 hover:bg-navy-700 hover:-translate-y-0.5",
+  stamp: "rounded-2xl bg-stamp-500 text-white hover:bg-stamp-600 hover:-translate-y-0.5",
+  line: "rounded-2xl border-[1.5px] border-navy-800 text-navy-800 hover:bg-paper-50",
   navy: "bg-navy-800 text-white hover:bg-navy-700 hover:-translate-y-0.5",
   outline: "border border-gold-400/70 text-gold-300 hover:bg-gold-400/10",
   ghost: "text-navy-700 hover:bg-navy-50",
@@ -119,11 +122,11 @@ export function LogoMark({ className }: { className?: string }) {
   );
 }
 
-export function Logo() {
+export function Logo({ tone = "dark" }: { tone?: "dark" | "light" }) {
   return (
     <span className="inline-flex items-center gap-3">
-      <LogoMark className="size-9 shrink-0 text-champagne-300" />
-      <span className="font-display text-[14px] font-semibold uppercase leading-none tracking-[0.18em] text-white sm:text-[15px]">
+      <LogoMark className={cx("size-9 shrink-0", tone === "light" ? "text-gold-600" : "text-champagne-300")} />
+      <span className={cx("font-display text-[14px] font-semibold uppercase leading-none tracking-[0.18em] sm:text-[15px]", tone === "light" ? "text-navy-800" : "text-white")}>
         GLOBALTRAVELASSI
       </span>
     </span>

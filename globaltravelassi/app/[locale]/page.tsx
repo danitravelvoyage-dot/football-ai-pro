@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, FileCheck2, MessageCircle, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, MessageCircle } from "lucide-react";
 import { getDictionary, isLocale, type Locale } from "@/lib/i18n";
 import { getActiveServices } from "@/lib/queries";
 import { applyHref } from "@/lib/catalog";
@@ -12,6 +12,19 @@ import { schengenCountries } from "@/lib/schengen/countries";
 import { SchengenGrid } from "@/components/site/Schengen";
 import { EvisaGrid } from "@/components/site/Evisa";
 import { evisaShared } from "@/lib/evisa/copy";
+
+/** The words of the stamp on the hero passport page. */
+const stampCopy: Record<Locale, [string, string]> = { ar: ["ملف", "مرتّب"], fr: ["Dossier", "prêt"], en: ["File", "ready"] };
+
+/** Quick links under the hero: the destinations people ask about most. */
+const quickLinks = [
+  { code: "FR", href: "/schengen-visa/france" },
+  { code: "ES", href: "/schengen-visa/spain" },
+  { code: "TR", href: "/e-visa/turkey" },
+  { code: "IT", href: "/schengen-visa/italy" },
+  { code: "QA", href: "/e-visa/qatar" },
+  { code: "DE", href: "/schengen-visa/germany" },
+];
 
 const schengenSlugByIso: Record<string, string> = Object.fromEntries(schengenCountries.map((c) => [c.iso2, c.slug]));
 import { Container, Section, SectionHeading, ButtonLink } from "@/components/ui";
@@ -33,7 +46,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
-const trustIcons = [FileCheck2, MessageCircle, ShieldCheck];
 
 export default async function HomePage({
   params,
@@ -69,56 +81,56 @@ export default async function HomePage({
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      {/* Hero: the conversion headline and the two actions that matter */}
-      <section className="relative isolate flex min-h-[88svh] items-center overflow-hidden bg-navy-950 pb-40 pt-16 text-white sm:pt-24">
-        <CinematicBackdrop />
-        <Container className="relative grid items-center gap-12 lg:grid-cols-[1.25fr_1fr]">
-          <div className="max-w-3xl">
-            <p className="animate-fadeUp mb-5 inline-flex items-center gap-2 rounded-full border border-gold-400/40 bg-gold-400/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-gold-300">
-              <Sparkles className="size-3.5" aria-hidden /> {dict.home.eyebrow}
-            </p>
-            <h1 className="animate-fadeUp font-display text-4xl font-semibold leading-[1.12] sm:text-6xl" style={{ animationDelay: "120ms" }}>
-              {dict.home.title}
-            </h1>
-            <p className="animate-fadeUp mt-6 max-w-2xl text-base leading-relaxed text-navy-100 sm:text-xl" style={{ animationDelay: "240ms" }}>
-              {dict.home.subtitle}
-            </p>
-            <div className="animate-fadeUp mt-9 flex flex-col gap-3 sm:flex-row sm:items-center" style={{ animationDelay: "360ms" }}>
-              <ButtonLink href={start} variant="gold" className="w-full sm:w-auto">
+      {/* Hero: a passport page with the headline, two actions and quick destination links */}
+      <section className="pb-6 pt-6 sm:pb-10 sm:pt-12">
+        <Container className="grid items-start gap-8 lg:grid-cols-[1.25fr_1fr]">
+          <div className="passport-card relative overflow-hidden rounded-[1.75rem] bg-paper-50 p-6 sm:p-10">
+            <div className="absolute end-5 top-5 grid size-24 -rotate-12 place-items-center rounded-full border-[2.5px] border-stamp-500 text-center text-xs font-bold leading-tight text-stamp-500 opacity-85 sm:end-8 sm:top-8 sm:size-28" aria-hidden>
+              <span>{stampCopy[locale][0]}<span className="block text-lg">{stampCopy[locale][1]}</span>✓</span>
+            </div>
+            <p className="pe-28 text-xs font-semibold tracking-wide text-gold-600 sm:pe-32">{dict.home.eyebrow}</p>
+            <h1 className="mt-3 max-w-xl pe-24 font-display text-[1.9rem] font-bold leading-tight text-navy-900 sm:pe-28 sm:text-5xl">{dict.home.title}</h1>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-navy-600 sm:text-lg">{dict.home.subtitle}</p>
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+              <ButtonLink href={start} variant="ink" className="sm:min-w-56">
                 {dict.home.primaryCta} <ArrowRight className="size-5 rtl:rotate-180" aria-hidden />
               </ButtonLink>
+              <ButtonLink href={`/${locale}/services`} variant="line">{dict.nav.services}</ButtonLink>
               {wa && (
-                <ButtonLink href={wa} variant="outline" external className="w-full sm:w-auto">
+                <ButtonLink href={wa} variant="whatsapp" external>
                   <MessageCircle className="size-5" aria-hidden /> {dict.home.whatsappCta}
                 </ButtonLink>
               )}
             </div>
-            <ul className="animate-fadeUp mt-10 grid gap-3 text-sm text-navy-100 sm:grid-cols-3" style={{ animationDelay: "480ms" }}>
-              {dict.home.trust.map((item, i) => {
-                const Icon = trustIcons[i];
-                return (
-                  <li key={item.title} className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur">
-                    <Icon className="mt-0.5 size-5 shrink-0 text-gold-400" aria-hidden />
-                    <span className="font-semibold text-white">{item.title}</span>
-                  </li>
-                );
-              })}
-            </ul>
+            <p className="mt-7 overflow-hidden whitespace-nowrap font-mono text-[10px] tracking-[0.25em] text-gold-600/80" dir="ltr" aria-hidden>
+              P&lt;DZAGLOBALTRAVELASSI&lt;&lt;VISA&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;
+            </p>
           </div>
-          <aside aria-label={dict.home.stepsTitle} className="animate-fadeUp hidden rounded-[2rem] border border-gold-400/25 bg-white/[0.04] p-8 shadow-2xl shadow-black/40 backdrop-blur-md lg:block" style={{ animationDelay: "600ms" }}>
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-gold-400">{dict.home.stepsTitle}</p>
+          <aside aria-label={dict.home.stepsTitle} className="hidden rounded-[1.75rem] border-[1.5px] border-navy-800 bg-paper-50 p-8 lg:block">
+            <p className="text-xs font-semibold tracking-wide text-gold-600">{dict.home.stepsTitle}</p>
             <ol className="mt-6 space-y-6">
               {dict.home.steps.map((step, i) => (
                 <li key={step.title} className="flex gap-4">
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-gold-400/60 font-display text-gold-300">{i + 1}</span>
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full border-[1.5px] border-navy-800 font-display font-semibold text-navy-800">{i + 1}</span>
                   <div>
-                    <p className="font-semibold text-white">{step.title}</p>
-                    <p className="mt-1 text-sm leading-relaxed text-navy-200">{step.text}</p>
+                    <p className="font-semibold text-navy-900">{step.title}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-navy-600">{step.text}</p>
                   </div>
                 </li>
               ))}
             </ol>
           </aside>
+        </Container>
+        <Container className="mt-6">
+          <ul className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
+            {quickLinks.map((q) => (
+              <li key={q.href} className="shrink-0">
+                <Link href={`/${locale}${q.href}`} className="inline-flex items-center gap-2 rounded-full border border-paper-300 bg-paper-50 px-4 py-2 text-sm font-medium text-navy-800 hover:border-navy-800">
+                  <span aria-hidden>{flagEmoji(q.code)}</span>{countryName(q.code, locale)}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
 
@@ -160,7 +172,7 @@ export default async function HomePage({
       </Section>
 
       {/* Schengen visa appointments: one page per country */}
-      <Section className="bg-mist-50" id="schengen">
+      <Section className="bg-paper-200/60" id="schengen">
         <Container>
           <Reveal>
             <SectionHeading eyebrow={schengen.homeEyebrow} title={schengen.homeTitle} subtitle={schengen.homeText} />
@@ -214,7 +226,7 @@ export default async function HomePage({
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {dict.home.why.map((item, i) => (
               <Reveal key={item.title} delay={i * 90}>
-                <div className="h-full rounded-3xl border border-mist-200 bg-mist-50 p-7 transition duration-500 hover:-translate-y-1 hover:border-champagne-300 hover:bg-white hover:shadow-xl hover:shadow-navy-900/5">
+                <div className="h-full rounded-3xl border border-mist-200 bg-paper-200/60 p-7 transition duration-500 hover:-translate-y-1 hover:border-champagne-300 hover:bg-white hover:shadow-xl hover:shadow-navy-900/5">
                   <span className="flex size-11 items-center justify-center rounded-2xl bg-navy-900 font-display text-champagne-300">{i + 1}</span>
                   <h3 className="mt-5 font-display text-xl font-semibold text-navy-900">{item.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-navy-600">{item.text}</p>
@@ -226,7 +238,7 @@ export default async function HomePage({
       </Section>
 
       {/* Popular destinations */}
-      <Section className="bg-mist-50">
+      <Section className="bg-paper-200/60">
         <Container>
           <Reveal>
             <SectionHeading eyebrow={dict.services.title} title={dict.home.destinationsTitle} subtitle={dict.home.destinationsText} />
