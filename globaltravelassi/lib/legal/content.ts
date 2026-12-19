@@ -17,7 +17,7 @@ export interface LegalPage {
   sections: LegalSection[];
 }
 
-export const LEGAL_UPDATED = "2026-12-02";
+export const LEGAL_UPDATED = "2026-12-19";
 
 type Pages = Record<"privacy" | "terms" | "cookies", LegalPage>;
 
@@ -76,6 +76,10 @@ const ar: Pages = {
     updated: "آخر تحديث",
     intro: "تحكم هذه الشروط استخدامك للموقع وطلب خدماتنا.",
     sections: [
+      {
+        heading: "من يدير الموقع",
+        paragraphs: ["يُدار هذا الموقع من طرف GLOBALTRAVELASSI. سننشر معلومات التسجيل الرسمية (الشكل القانوني، رقم السجل التجاري، العنوان) فور توفرها. للتواصل: {contactEmail} أو تيليغرام t.me/visora85."],
+      },
       {
         heading: "طبيعة الخدمة",
         paragraphs: ["نساعد في تجهيز ملفات التأشيرات وتنظيم الرحلات وتقديم الاستشارات. لسنا جهة حكومية ولسنا جزءًا من أي قنصلية أو شركة طيران أو فندق، ولا نملك أي شراكة رسمية معها ما لم نذكر ذلك صراحة."],
@@ -182,6 +186,7 @@ const fr: Pages = {
     updated: "Dernière mise à jour",
     intro: "Ces conditions régissent l’utilisation du site et la demande de nos services.",
     sections: [
+      { heading: "Éditeur du site", paragraphs: ["Ce site est édité par GLOBALTRAVELASSI. Les informations d’immatriculation (forme juridique, numéro de registre, adresse) seront publiées dès qu’elles seront disponibles. Contact : {contactEmail} ou Telegram t.me/visora85."] },
       { heading: "Nature du service", paragraphs: ["Nous aidons à préparer les dossiers de visa, à organiser les voyages et à donner des conseils. Nous ne sommes pas une autorité publique et ne faisons pas partie d’une ambassade, d’un consulat, d’une compagnie aérienne ou d’un hôtel, et nous n’avons aucun partenariat officiel avec eux, sauf mention explicite."] },
       { heading: "Aucune garantie", paragraphs: ["Nous ne garantissons ni l’obtention d’un visa, ni un rendez-vous, ni une réservation, et nous n’affichons aucun taux de réussite. La décision finale appartient aux autorités et aux prestataires."] },
       { heading: "Prix", paragraphs: ["Le prix de chaque service est affiché sur sa page ; certains services indiquent « prix sur demande ». Le prix final et le contenu de la prestation sont confirmés par écrit avant tout engagement financier. Les frais de visa et les frais de service du centre de visa ne sont pas inclus dans nos prix."] },
@@ -252,6 +257,7 @@ const en: Pages = {
     updated: "Last updated",
     intro: "These terms govern your use of the site and your request for our services.",
     sections: [
+      { heading: "Who runs this site", paragraphs: ["This site is run by GLOBALTRAVELASSI. Registration details (legal form, registry number, address) will be published as soon as they are available. Contact: {contactEmail} or Telegram t.me/visora85."] },
       { heading: "What the service is", paragraphs: ["We help prepare visa files, organise travel and give advice. We are not a government body, and we are not part of any embassy, consulate, airline or hotel. We have no official partnership with them unless we say so explicitly."] },
       { heading: "No guarantees", paragraphs: ["We do not guarantee a visa, an appointment or a booking, and we do not publish any success rate. The final decision belongs to the authorities and the providers."] },
       { heading: "Prices", paragraphs: ["Each service shows its price on its page; some services say “price on request”. The final price and the content of the service are confirmed in writing before you commit to any payment. Visa fees and the visa centre’s service fee are not included in our prices."] },
