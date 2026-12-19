@@ -11,6 +11,8 @@ import { contentFor, businessServiceSlugs, serviceFallback } from "@/lib/service
 import type { ServiceRow } from "@/lib/domain";
 import { Badge, ButtonLink, Card, Container, Section } from "@/components/ui";
 import { legalAt } from "@/lib/legal/meta";
+import { evisaShared } from "@/lib/evisa/copy";
+import { EvisaGrid } from "@/components/site/Evisa";
 
 export const dynamic = "force-dynamic";
 
@@ -112,6 +114,14 @@ export default async function ServiceDetailPage({ params, searchParams }: {
           <ButtonLink href={applyHref(locale, { service: slug, source })} variant="gold">{dict.services.requestCta}</ButtonLink>
           {wa && <ButtonLink href={wa} external variant="whatsapp">{dict.services.whatsappCta}</ButtonLink>}
         </div>
+
+        {slug === "e-visa" && (
+          <div className="mt-12">
+            <h2 className="font-display text-2xl text-navy-900">{evisaShared[locale].hubListTitle}</h2>
+            <div className="mt-5"><EvisaGrid locale={locale} /></div>
+            <p className="mt-5"><Link href={`/${locale}/e-visa`} className="font-semibold text-navy-800 hover:text-gold-600">{evisaShared[locale].all} →</Link></p>
+          </div>
+        )}
 
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           <Card>

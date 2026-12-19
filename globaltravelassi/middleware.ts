@@ -6,6 +6,7 @@ import { buildCsp, CSP_REPORT_ONLY_HEADER, generateNonce } from "@/lib/security/
 import { classifyLeadSource, encodeAttribution, LEAD_SOURCE_COOKIE, LEAD_SOURCE_COOKIE_MAX_AGE } from "@/lib/attribution/lead-source";
 import { isServiceSlug, servicePageSlug } from "@/lib/service-slugs";
 import { findSchengenCountry, schengenPageSlug } from "@/lib/schengen/countries";
+import { evisaPageSlug, findEvisaCountry } from "@/lib/evisa/countries";
 
 /** Pages that need a signed-in user. Role checks happen in the page/route as well. */
 const PROTECTED = /^\/(ar|fr|en)\/(dashboard|apply|admin|documents)(\/|$)/;
@@ -94,7 +95,12 @@ async function handleRequest(request: NextRequest, csp: string): Promise<NextRes
   //    404 before rendering, with the localized not-found page.
   const serviceSlug = servicePageSlug(pathname);
   const schengenSlug = schengenPageSlug(pathname);
-  if ((serviceSlug !== null && !isServiceSlug(serviceSlug)) || (schengenSlug !== null && !findSchengenCountry(schengenSlug))) {
+  const evisaSlug = evisaPageSlug(pathname);
+  if (
+    (serviceSlug !== null && !isServiceSlug(serviceSlug)) ||
+    (schengenSlug !== null && !findSchengenCountry(schengenSlug)) ||
+    (evisaSlug !== null && !findEvisaCountry(evisaSlug))
+  ) {
     const missing = request.nextUrl.clone();
     missing.pathname = `/${first}/__not-found`;
     return withCookies(NextResponse.rewrite(missing, { request: { headers: requestHeaders } }), session);

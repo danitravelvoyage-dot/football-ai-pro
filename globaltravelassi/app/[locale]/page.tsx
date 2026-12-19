@@ -10,6 +10,8 @@ import { ogLocale, seoAlternates, seoCopy } from "@/lib/seo";
 import { sharedCopy } from "@/lib/schengen/copy";
 import { schengenCountries } from "@/lib/schengen/countries";
 import { SchengenGrid } from "@/components/site/Schengen";
+import { EvisaGrid } from "@/components/site/Evisa";
+import { evisaShared } from "@/lib/evisa/copy";
 
 const schengenSlugByIso: Record<string, string> = Object.fromEntries(schengenCountries.map((c) => [c.iso2, c.slug]));
 import { Container, Section, SectionHeading, ButtonLink } from "@/components/ui";
@@ -166,6 +168,19 @@ export default async function HomePage({
           <div className="mt-10"><SchengenGrid locale={locale} /></div>
           <div className="mt-8">
             <ButtonLink href={`/${locale}/schengen-visa`} variant="navy">{schengen.homeAll} →</ButtonLink>
+          </div>
+        </Container>
+      </Section>
+
+      {/* E-visas: one page per destination */}
+      <Section id="e-visa">
+        <Container>
+          <Reveal>
+            <SectionHeading eyebrow={evisaShared[locale].eyebrow} title={evisaShared[locale].hubH1} subtitle={evisaShared[locale].hubNote} />
+          </Reveal>
+          <div className="mt-10"><EvisaGrid locale={locale} /></div>
+          <div className="mt-8">
+            <ButtonLink href={`/${locale}/e-visa`} variant="navy">{evisaShared[locale].all} →</ButtonLink>
           </div>
         </Container>
       </Section>
