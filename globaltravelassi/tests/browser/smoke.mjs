@@ -114,6 +114,8 @@ async function main() {
           const errors = [];
           page.on("pageerror", (e) => errors.push(e.message));
           const res = await page.goto(`${base}/${locale}/services/${slug}`, { waitUntil: "domcontentloaded" });
+          // The route streams: wait for the real page (its h1) rather than reading the loading screen.
+          await page.waitForSelector("main h1", { timeout: 15_000 }).catch(() => {});
           const dir = await page.getAttribute("html", "dir");
           const h1 = await page.locator("h1").count();
           const metaDesc = await page.getAttribute('meta[name="description"]', "content");
