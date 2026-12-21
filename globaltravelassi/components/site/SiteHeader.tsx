@@ -66,13 +66,11 @@ export function SiteHeader({ locale, dict, signedIn }: { locale: Locale; dict: D
           </details>
           <div className="hidden items-center gap-2 whitespace-nowrap lg:flex">
             {signedIn ? (
-              <>
-                <Link href={`/${locale}/dashboard`} className="rounded-full px-4 py-2 text-sm font-semibold text-navy-800 hover:text-stamp-500">{dict.nav.dashboard}</Link>
-                <form action={signOutAction}>
-                  <input type="hidden" name="locale" value={locale} />
-                  <button className="rounded-xl border-[1.5px] border-navy-800 px-4 py-2 text-sm font-semibold hover:text-stamp-500">{dict.nav.logout}</button>
-                </form>
-              </>
+              // "My requests" is already in the main navigation: only the sign-out button here.
+              <form action={signOutAction}>
+                <input type="hidden" name="locale" value={locale} />
+                <button className="rounded-xl border-[1.5px] border-navy-800 px-4 py-2 text-sm font-semibold hover:text-stamp-500">{dict.nav.logout}</button>
+              </form>
             ) : (
               <Link href={`/${locale}/auth/login`} className="rounded-full px-4 py-2 text-sm font-semibold text-navy-800 hover:text-stamp-500">{dict.nav.login}</Link>
             )}
