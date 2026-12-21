@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { guidesShared } from "@/lib/guides/content";
 import type { Dict } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n/config";
 import { Logo } from "@/components/ui";
@@ -44,6 +45,7 @@ export function SiteFooter({ locale, dict, signedIn = false }: { locale: Locale;
           <p className="font-semibold text-white">{dict.footer.legal}</p>
           <ul className="mt-3 space-y-2 text-navy-300">
             <li><Link href={`/${locale}/services`} className="hover:text-gold-300">{dict.nav.services}</Link></li>
+            <li><Link href={`/${locale}/guides`} className="hover:text-gold-300">{guidesShared[locale].nav}</Link></li>
             <li><Link href={`/${locale}/privacy`} className="hover:text-gold-300">{dict.legal.privacyLabel}</Link></li>
             <li><Link href={`/${locale}/terms`} className="hover:text-gold-300">{dict.legal.termsLabel}</Link></li>
             <li><Link href={`/${locale}/cookies`} className="hover:text-gold-300">{dict.legal.cookiesLabel}</Link></li>

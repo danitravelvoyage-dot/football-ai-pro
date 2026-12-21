@@ -9,6 +9,8 @@ import { sharedCopy } from "@/lib/schengen/copy";
 import { schengenCountries } from "@/lib/schengen/countries";
 import { Container, Section, SectionHeading } from "@/components/ui";
 import { FaqList, SchengenCta, SchengenGrid, jsonLd } from "@/components/site/Schengen";
+import { GuideCards } from "@/components/site/Guides";
+import { guidesShared } from "@/lib/guides/content";
 
 export const dynamic = "force-dynamic";
 
@@ -95,6 +97,10 @@ export default async function SchengenHubPage({ params, searchParams }: { params
             <div className="mt-6"><FaqList items={t.hubFaq} /></div>
           </div>
 
+          <div className="mt-14">
+            <SectionHeading title={guidesShared[locale].hubTitle} />
+            <div className="mt-6"><GuideCards locale={locale} /></div>
+          </div>
           <div className="mt-14"><SchengenCta locale={locale} signedIn={signedIn} source={source} /></div>
         </Container>
       </Section>

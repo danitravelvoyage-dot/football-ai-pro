@@ -7,6 +7,7 @@ import { classifyLeadSource, encodeAttribution, LEAD_SOURCE_COOKIE, LEAD_SOURCE_
 import { isServiceSlug, servicePageSlug } from "@/lib/service-slugs";
 import { findSchengenCountry, schengenPageSlug } from "@/lib/schengen/countries";
 import { evisaPageSlug, findEvisaCountry } from "@/lib/evisa/countries";
+import { findGuide, guidePageSlug } from "@/lib/guides/content";
 
 /** Pages that need a signed-in user. Role checks happen in the page/route as well. */
 const PROTECTED = /^\/(ar|fr|en)\/(dashboard|apply|admin|documents)(\/|$)/;
@@ -96,10 +97,12 @@ async function handleRequest(request: NextRequest, csp: string): Promise<NextRes
   const serviceSlug = servicePageSlug(pathname);
   const schengenSlug = schengenPageSlug(pathname);
   const evisaSlug = evisaPageSlug(pathname);
+  const guideSlug = guidePageSlug(pathname);
   if (
     (serviceSlug !== null && !isServiceSlug(serviceSlug)) ||
     (schengenSlug !== null && !findSchengenCountry(schengenSlug)) ||
-    (evisaSlug !== null && !findEvisaCountry(evisaSlug))
+    (evisaSlug !== null && !findEvisaCountry(evisaSlug)) ||
+    (guideSlug !== null && !findGuide(guideSlug))
   ) {
     const missing = request.nextUrl.clone();
     missing.pathname = `/${first}/__not-found`;
