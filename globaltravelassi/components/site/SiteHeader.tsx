@@ -35,8 +35,8 @@ export function SiteHeader({ locale, dict, signedIn }: { locale: Locale; dict: D
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-3">
-          <div className="hidden sm:block">
-            <LanguageSwitcher current={locale} label={dict.nav.language} />
+          <div className="hidden lg:block">
+            <LanguageSwitcher current={locale} label={dict.nav.language} compact />
           </div>
           <details className="group lg:hidden">
             <summary className="flex size-11 cursor-pointer list-none items-center justify-center rounded-xl border-[1.5px] border-navy-800 text-navy-800 marker:hidden [&::-webkit-details-marker]:hidden" aria-label={dict.nav.menu}>
